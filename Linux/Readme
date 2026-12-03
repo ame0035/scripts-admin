@@ -1,0 +1,54 @@
+# Copia de seguridad de la web
+
+Script en Bash que crea una copia de seguridad comprimida del directorio de la web y elimina las copias antiguas.
+
+## Qué hace
+
+1. Crea la carpeta de destino si no existe.
+2. Comprime `/var/www` en un archivo `web_AAAA-MM-DD.tar.gz`.
+3. Borra las copias con más de 7 días de antigüedad.
+4. Muestra el mensaje `Copia terminada`.
+
+## Configuración
+
+Edita las variables al inicio del script:
+
+| Variable  | Valor por defecto | Descripción                      |
+|-----------|-------------------|----------------------------------|
+| `ORIGEN`  | `/var/www`        | Directorio del que se hace copia |
+| `DESTINO` | `/backups`        | Directorio donde se guardan      |
+| `FECHA`   | fecha actual      | Se usa en el nombre del archivo  |
+
+## Uso
+
+```bash
+chmod +x backup.sh
+sudo ./backup.sh
+```
+
+## Automatizar con cron
+
+Para ejecutarlo todos los días a las 03:00 y guardar la salida en un log:
+
+```bash
+0 3 * * * /ruta/al/backup.sh >> /var/log/backup_web.log 2>&1
+```
+
+## Log
+
+El archivo `.log` registra la salida de cada ejecución del script.
+
+```text
+(aquí va el contenido del log)
+```
+
+## Restaurar una copia
+
+```bash
+tar -xzf /backups/web_2026-12-03.tar.gz -C /
+```
+
+## Notas
+
+- Se necesitan permisos de lectura sobre `/var/www` y escritura en `/backups`.
+- La retención de 7 días se cambia con `-mtime +7` en el script.
