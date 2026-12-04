@@ -1,0 +1,9 @@
+name: Revisar scripts
+on: [push, workflow_dispatch]
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: shellcheck Linux/*.sh
