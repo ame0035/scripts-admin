@@ -1,5 +1,5 @@
 name: Revisar scripts
-on: [push]
+on: [push, workflow_dispatch]
 jobs:
   revisar:
     runs-on: ubuntu-latest
